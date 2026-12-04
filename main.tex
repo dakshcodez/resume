@@ -99,10 +99,10 @@
 \section{Technical Skills}
   \resumeSubHeadingListStart
   \resumeSubItem{Languages}{Golang, TypeScript, JavaScript, Python, C, C++, Java}
-  \resumeSubItem{Frameworks}{Node.js, Express.js, Nest.js, FastAPI, Gin, React.js, TailwindCSS, Drizzle ORM, BullMQ, Strapi}
+  \resumeSubItem{Frameworks}{Node.js, Express.js, Nest.js, FastAPI, Gin, React.js, TailwindCSS, Drizzle ORM, BullMQ, Strapi, pytest}
   \resumeSubItem{Tools \& Platforms}{Git, Docker, GitHub Actions, Firebase, Supabase, Linux, AWS (EC2, S3, SSM, Secrets Manager)}
   \resumeSubItem{Databases}{PostgreSQL, MongoDB, MySQL, MariaDB, DynamoDB, Redis, LanceDB, Firebase Firestore}
-  \resumeSubItem{Concepts}{REST APIs \& Webhooks, WebSockets, Event-Driven Architecture, Outbox Pattern, RAG, CI/CD, pytest}
+  \resumeSubItem{Concepts}{REST APIs \& Webhooks, WebSockets, Event-Driven Architecture, Outbox Pattern, RAG, CI/CD, Protobuf}
   \resumeSubHeadingListEnd
 
 \vspace{-5pt}
@@ -153,8 +153,15 @@
 \vspace{-5pt}
 \section{Projects}
 \resumeSubHeadingListStart
-\resumeSubItem{\href{https://github.com/IEEECS-VIT/p2p-model-distribution}{Peer-to-Peer File Sharing System} (Golang, TCP Sockets, Distributed Systems)}
-{Built a distributed P2P file-sharing system with deterministic chunking, content-addressable storage and hash-based integrity verification, plus a custom TCP layer with length-prefixed framing and versioned handshakes for fault-tolerant, backward-compatible transfer.}
+\item\small{\textbf{\href{https://github.com/IEEECS-VIT/p2p-model-distribution}{P2P Model Distribution} (Golang, Protocol Buffers, Kademlia DHT, Mutual TLS 1.3, Docker)}}
+\resumeItemListStart
+  \resumeItem{Transfer \& integrity}
+    {Tracker-less sharing of large ML model weights: content-addressed files (ID = SHA-256 of the manifest), parallel multi-provider swarming with per-chunk verification, resumable downloads and auto re-seeding.}
+  \resumeItem{Networking \& discovery}
+    {Multiplexed RPC over length-prefixed Protobuf frames on mutual TLS 1.3 (ed25519 key-derived node IDs); Kademlia DHT (K=20, $\alpha$=3) with iterative lookups and provider records.}
+  \resumeItem{Security \& releases}
+    {Hardened against hostile peers (impersonation, path traversal, provider floods, eclipse, slow-loris) with 80+ race-tested cases; shipped binaries and a multi-arch Docker image via GoReleaser.}
+\resumeItemListEnd
 \vspace{2pt}
 \resumeSubItem{\href{https://github.com/dakshcodez/qualcomm-hack-lore}{Lore --- On-Device AI Knowledge Assistant} (Python, FastAPI, RAG, LanceDB, Snapdragon NPU)}
 {Built an on-device RAG assistant (document parsing, semantic chunking, vector search) during the Qualcomm Snapdragon Multiverse Hackathon, optimizing inference on Snapdragon NPUs via Qualcomm AI Hub and eliminating cloud dependency while improving latency.}
